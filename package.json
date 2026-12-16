@@ -1,0 +1,25 @@
+{
+  "name": "photo-organizer",
+  "productName": "사진정리함",
+  "version": "1.0.0",
+  "description": "사진 폴더를 날짜·앨범·태그로 정리하는 Windows 프로그램",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.photo-organizer",
+    "productName": "사진정리함",
+    "artifactName": "PhotoOrganizer-${version}-win-x64.${ext}",
+    "files": ["main.js", "preload.js", "index.html", "icon.png", "fonts/**", "package.json"],
+    "directories": { "output": "dist" },
+    "electronLanguages": ["ko", "en-US"],
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "zip", "arch": ["x64"] }] }
+  }
+}
